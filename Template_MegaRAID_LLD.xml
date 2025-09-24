@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zabbix_export>
+    <version>7.0</version>
+    <template_groups>
+        <template_group>
+            <uuid>e7d5a20f2b234e68a17e1c2b1bca9d99</uuid>
+            <name>Templates</name>
+        </template_group>
+    </template_groups>
+    <templates>
+        <template>
+            <uuid>c1a5f450ee494b4cbb89c5ab44d7d2a2</uuid>
+            <template>Template MegaRAID LLD</template>
+            <name>Template MegaRAID LLD</name>
+            <description>Auto-discovery of MegaRAID disks with per-slot health monitoring.</description>
+            <groups>
+                <group>
+                    <name>Templates</name>
+                </group>
+            </groups>
+            <discovery_rules>
+                <discovery_rule>
+                    <uuid>f5c8b12a19d34df4a6f1c5f11d9a01d8</uuid>
+                    <name>Discover MegaRAID disks</name>
+                    <key>megaraid.discover</key>
+                    <delay>1h</delay>
+                    <item_prototypes>
+                        <item_prototype>
+                            <uuid>10a3e0f9b9cb4c86b1477bbf8aef9b6e</uuid>
+                            <name>Disk {#SLOT} state</name>
+                            <key>megaraid.disk[{#SLOT},state]</key>
+                            <value_type>TEXT</value_type>
+                        </item_prototype>
+                        <item_prototype>
+                            <uuid>20b3e0f9b9cb4c86b1477bbf8aef9b6f</uuid>
+                            <name>Disk {#SLOT} media errors</name>
+                            <key>megaraid.disk[{#SLOT},media]</key>
+                            <value_type>UNSIGNED</value_type>
+                        </item_prototype>
+                        <item_prototype>
+                            <uuid>30c3e0f9b9cb4c86b1477bbf8aef9b70</uuid>
+                            <name>Disk {#SLOT} predictive failures</name>
+                            <key>megaraid.disk[{#SLOT},predictive]</key>
+                            <value_type>UNSIGNED</value_type>
+                        </item_prototype>
+                    </item_prototypes>
+                    <trigger_prototypes>
+                        <trigger_prototype>
+                            <uuid>40d3e0f9b9cb4c86b1477bbf8aef9b71</uuid>
+                            <expression>last(/Template MegaRAID LLD/megaraid.disk[{#SLOT},state])="Degraded" or last(/Template MegaRAID LLD/megaraid.disk[{#SLOT},state])="Failed"</expression>
+                            <name>Disk {#SLOT} degraded or failed</name>
+                            <priority>HIGH</priority>
+                        </trigger_prototype>
+                        <trigger_prototype>
+                            <uuid>50e3e0f9b9cb4c86b1477bbf8aef9b72</uuid>
+                            <expression>last(/Template MegaRAID LLD/megaraid.disk[{#SLOT},state])="Unknown"</expression>
+                            <name>Disk {#SLOT} state unknown</name>
+                            <priority>WARNING</priority>
+                        </trigger_prototype>
+                        <trigger_prototype>
+                            <uuid>60f3e0f9b9cb4c86b1477bbf8aef9b73</uuid>
+                            <expression>last(/Template MegaRAID LLD/megaraid.disk[{#SLOT},media])&gt;0</expression>
+                            <name>Disk {#SLOT} media errors detected</name>
+                            <priority>WARNING</priority>
+                        </trigger_prototype>
+                        <trigger_prototype>
+                            <uuid>70a3e0f9b9cb4c86b1477bbf8aef9b74</uuid>
+                            <expression>last(/Template MegaRAID LLD/megaraid.disk[{#SLOT},predictive])&gt;0</expression>
+                            <name>Disk {#SLOT} predictive failure detected</name>
+                            <priority>WARNING</priority>
+                        </trigger_prototype>
+                    </trigger_prototypes>
+                </discovery_rule>
+            </discovery_rules>
+        </template>
+    </templates>
+</zabbix_export>
